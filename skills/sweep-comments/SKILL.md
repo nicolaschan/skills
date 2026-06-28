@@ -1,10 +1,10 @@
 ---
-name: sweep-code-comments
+name: sweep-comments
 description: Audit the comments added or changed in the current diff/branch/PR. Each comment is judged in isolation by an adversarial subagent that deletes restatement and noise, rewrites stale or unclear comments, and surfaces structural problems the comment is masking. Use when asked to clean up, sweep, prune, or review comments in a diff, branch, or pull request.
 argument-hint: "[--fix] [--base <ref>] [<pr-number>]"
 ---
 
-# sweep-code-comments
+# sweep-comments
 
 Audit the comments **introduced or changed** in the current diff and decide, for
 each one independently, whether to **delete** it, **rewrite** it, or **surface** a

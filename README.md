@@ -50,4 +50,4 @@ Skills are invoked as `/skills:<skill-name>` once the plugin is installed.
 
 | Skill | Description |
 | ----- | ----------- |
-| [sweep-code-comments](skills/sweep-code-comments/SKILL.md) | Audit comments added/changed in the current diff. Each is judged in isolation by an adversarial subagent that deletes restatement, rewrites stale/unclear comments, and surfaces structural problems they mask. Report-only by default; `--fix` applies edits. |
+| [sweep-comments](skills/sweep-comments/SKILL.md) | Audit comments added/changed in the current diff. Each is judged in isolation by an adversarial subagent that deletes restatement, rewrites stale/unclear comments, and surfaces structural problems they mask. Report-only by default; `--fix` applies edits. |
