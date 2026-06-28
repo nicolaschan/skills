@@ -1,0 +1,14 @@
+{
+  "name": "nicolaschan",
+  "owner": {
+    "name": "Nicolas Chan",
+    "email": "claude@nicolaschan.com"
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./",
+      "description": "Nicolas's personal Claude Code skills"
+    }
+  ]
+}

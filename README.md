@@ -1,0 +1,53 @@
+# skills
+
+Nicolas's personal [Claude Code](https://code.claude.com) skills, distributed as a
+plugin marketplace.
+
+## Install
+
+```
+/plugin marketplace add nicolaschan/skills
+/plugin install skills@nicolaschan
+```
+
+Pull updates later with:
+
+```
+/plugin marketplace update nicolaschan
+```
+
+## Layout
+
+This repo is both a marketplace and a single plugin (`source: "./"`):
+
+```
+.
+├── .claude-plugin/
+│   ├── marketplace.json   # catalog: this repo is the "nicolaschan" marketplace
+│   └── plugin.json        # the "skills" plugin
+├── skills/
+│   └── <skill-name>/
+│       └── SKILL.md       # one directory per skill
+└── README.md
+```
+
+## Adding a skill
+
+Create `skills/<kebab-case-name>/SKILL.md`:
+
+```markdown
+---
+name: my-skill
+description: What it does AND when Claude should use it (this is what Claude reads to decide).
+---
+
+Instructions for Claude go here.
+```
+
+Skills are invoked as `/skills:<skill-name>` once the plugin is installed.
+
+## Skills
+
+| Skill | Description |
+| ----- | ----------- |
+| [sweep-code-comments](skills/sweep-code-comments/SKILL.md) | Audit comments added/changed in the current diff. Each is judged in isolation by an adversarial subagent that deletes restatement, rewrites stale/unclear comments, and surfaces structural problems they mask. Report-only by default; `--fix` applies edits. |

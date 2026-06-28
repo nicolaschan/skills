@@ -1,0 +1,9 @@
+{
+  "name": "skills",
+  "description": "Nicolas's personal Claude Code skills",
+  "version": "0.1.0",
+  "author": {
+    "name": "Nicolas Chan",
+    "email": "claude@nicolaschan.com"
+  }
+}
