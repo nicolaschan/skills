@@ -30,6 +30,11 @@ reader has to learn. Dedup for hygiene if you like, but don't expect credit.
 
 Starting points, not a menu. Add any strategy the diff itself suggests.
 
+- **Ask "why do we need this?"** — the highest-value move. For each
+  expensive section, step back to the problem it solves and ask whether it
+  needs to exist at all, or whether a lower-complexity route reaches the
+  same goal. Often the answer is a smaller design, not a tidier version of
+  this one.
 - **Use a library** for hand-rolled parsing, formatting, walking, matching.
 - **Cut comments**, aggressively — the metric rewards it and that is
   intended. Best is to name and factor the code so the comment isn't
