@@ -15,10 +15,11 @@ states: a smaller diff, or the tree untouched plus a clear "no change".
   `docker run --rm -v "$PWD:/repo" ghcr.io/nicolaschan/cx:latest …`. None → stop.
 - Test command (`cargo test`, `npm test`, `pytest`, …). None → stop: an
   unverifiable reduction is not one.
-- Baseline: tests green, then `cx diff --json $ARGUMENTS`; note
-  `totals.delta_bytes` and the files ranked by `delta_bytes`.
-- `CX_IGNORE_TESTS` set in the environment → cx already ignores tests;
-  never edit test files either.
+- Baseline: tests green, then `cx diff --json --ignore-tests $ARGUMENTS`;
+  note `totals.delta_bytes` and the files ranked by `delta_bytes`.
+- Tests are the receipt, not the target: always measure with
+  `--ignore-tests`, and never edit test files to move the number. Keep
+  them honest — a reduction that needs a weaker test is not a reduction.
 
 ## Strategies — one subagent each, aimed at the hotspot files
 
@@ -30,8 +31,6 @@ Starting points, not a menu. Add any strategy the diff itself suggests.
   serialize-then-parse round-trips.
 - **Delete speculation**: options, branches, and checks no caller exercises.
 - **Fix the invariant** upstream instead of special-casing a sentinel.
-- **Tests prove one thing each**: collapse re-proofs, table-drive lookalikes.
-  (Skipped under `CX_IGNORE_TESTS`.)
 - **Whatever else this diff invites** — a hotspot usually names its own
   fix. Give it a subagent too.
 
@@ -39,7 +38,7 @@ Starting points, not a menu. Add any strategy the diff itself suggests.
 
 1. Spawn all strategies in parallel, each in its own worktree, with the
    hotspots, test command, and baseline ΔC. Each applies its strategy, runs
-   the tests and `cx diff --json`, and reports the new ΔC in one line —
+   the tests and `cx diff --json --ignore-tests`, and reports the new ΔC —
    or reverts and reports "no change" if tests fail or ΔC did not fall.
 2. Apply the largest passing reduction to the working tree.
 3. Re-measure; repeat until a round improves nothing, at most 3 rounds.
