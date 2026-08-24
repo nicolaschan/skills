@@ -24,8 +24,8 @@ once, so deleting copies barely moves ΔCX; what moves it is removing
 to learn. Dedup for hygiene if you like, but don't expect credit.
 
 cx scores **code only** — comments are stripped and prose and test files
-left out before it measures — so cutting comments or docs moves the number
-by nothing. Only removing real machinery does. Aim every strategy there.
+left out before it measures — so cutting comments or docs does not change
+the score. Only removing real machinery does. Aim every strategy there.
 
 ## Strategies — one subagent each, aimed at the target
 
