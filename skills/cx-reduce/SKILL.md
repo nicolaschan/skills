@@ -22,6 +22,8 @@ states: a smaller diff, or the tree untouched plus a clear "no change".
 
 ## Strategies — one subagent each, aimed at the hotspot files
 
+Starting points, not a menu. Add any strategy the diff itself suggests.
+
 - **Use a library** for hand-rolled parsing, formatting, walking, matching.
 - **Cut comments** that restate the code; shorten the rest to the *why*.
 - **One path, not two**: merge parallel implementations, mirrored structs,
@@ -30,6 +32,8 @@ states: a smaller diff, or the tree untouched plus a clear "no change".
 - **Fix the invariant** upstream instead of special-casing a sentinel.
 - **Tests prove one thing each**: collapse re-proofs, table-drive lookalikes.
   (Skipped under `CX_IGNORE_TESTS`.)
+- **Whatever else this diff invites** — a hotspot usually names its own
+  fix. Give it a subagent too.
 
 ## Loop
 
