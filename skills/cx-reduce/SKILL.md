@@ -1,0 +1,49 @@
+---
+name: cx-reduce
+description: Reduce the complexity a branch adds, as measured by cx (compression-based marginal description length). Measures `cx diff`, spawns subagents that each try one reduction strategy, keeps whatever lowers ΔC with tests still green, and ends with either a smaller diff or an explicit "no change". Use when asked to "reduce complexity", "simplify this PR", "bring ΔC down", or "make this diff smaller without changing behavior".
+argument-hint: "[--base <ref>] [--staged]"
+---
+
+# cx-reduce
+
+Lower the branch's ΔC without changing behavior. The run ends in one of two
+states: a smaller diff, or the tree untouched plus a clear "no change".
+
+## Setup
+
+- cx: on PATH, else `nix run github:nicolaschan/cx -- …`, else
+  `docker run --rm -v "$PWD:/repo" ghcr.io/nicolaschan/cx:latest …`. None → stop.
+- Test command (`cargo test`, `npm test`, `pytest`, …). None → stop: an
+  unverifiable reduction is not one.
+- Baseline: tests green, then `cx diff --json $ARGUMENTS`; note
+  `totals.delta_bytes` and the files ranked by `delta_bytes`.
+- `CX_IGNORE_TESTS` set in the environment → cx already ignores tests;
+  never edit test files either.
+
+## Strategies — one subagent each, aimed at the hotspot files
+
+- **Use a library** for hand-rolled parsing, formatting, walking, matching.
+- **Cut comments** that restate the code; shorten the rest to the *why*.
+- **One path, not two**: merge parallel implementations, mirrored structs,
+  serialize-then-parse round-trips.
+- **Delete speculation**: options, branches, and checks no caller exercises.
+- **Fix the invariant** upstream instead of special-casing a sentinel.
+- **Tests prove one thing each**: collapse re-proofs, table-drive lookalikes.
+  (Skipped under `CX_IGNORE_TESTS`.)
+
+## Loop
+
+1. Spawn all strategies in parallel, each in its own worktree, with the
+   hotspots, test command, and baseline ΔC. Each applies its strategy, runs
+   the tests and `cx diff --json`, and reports the new ΔC in one line —
+   or reverts and reports "no change" if tests fail or ΔC did not fall.
+2. Apply the largest passing reduction to the working tree.
+3. Re-measure; repeat until a round improves nothing, at most 3 rounds.
+
+Behavior and public contracts (CLI, JSON, API) stay identical; the tests
+are the receipt.
+
+## Output
+
+`ΔC: <before> → <after>` plus one line per applied change — or
+`ΔC: <before>, no change: nothing lowered it with tests green`.
