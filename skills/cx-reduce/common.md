@@ -1,7 +1,7 @@
 # Reducing complexity with cx — shared by cx-reduce and cx-burndown
 
 The calling skill supplies three things: a **target** (the files in scope),
-a **measurement** (a `cx … --json --ignore-tests` command whose
+a **measurement** (a `cx … --json` command whose
 `totals.delta_bytes` must go down), and the **baseline** value of it.
 Everything below is the same for both.
 
@@ -11,9 +11,10 @@ Everything below is the same for both.
   `docker run --rm -v "$PWD:/repo" ghcr.io/nicolaschan/cx:latest …`. None → stop.
 - Test command (`cargo test`, `npm test`, `pytest`, …). None → stop: an
   unverifiable reduction is not one.
-- Tests are the receipt, not the target: always measure with
-  `--ignore-tests`, and never edit test files to move the number. Keep
-  them honest — a reduction that needs a weaker test is not a reduction.
+- Tests are the receipt, not the target: cx leaves them out of the
+  measurement by default, so never pass `--include-tests`, and never edit
+  test files to move the number. Keep them honest — a reduction that
+  needs a weaker test is not a reduction.
 
 ## Principle
 

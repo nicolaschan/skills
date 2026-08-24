@@ -14,7 +14,7 @@ principle, the strategies, and the loop all live there.
 
 ## Setup
 
-- Baseline: tests green, then `cx diff --json --ignore-tests $ARGUMENTS`.
+- Baseline: tests green, then `cx diff --json $ARGUMENTS`.
 - **Target**: the changed files, ranked by `delta_bytes`.
 - **Measurement**: that same command; `totals.delta_bytes` must fall.
 

@@ -17,7 +17,7 @@ strategies, and the loop all live there.
 
 - Sync the default branch (`main`/`master`) and create a worktree and
   branch from it.
-- Baseline: tests green, then `cx abs --json --ignore-tests`. Aggregate
+- Baseline: tests green, then `cx abs --json`. Aggregate
   `files[]` by directory to see where the complexity lives.
 
 ## Pick one area
@@ -29,7 +29,7 @@ promising answer: the most expensive area is not always the one with the
 most removable machinery. `--area <path>` overrides the choice.
 
 - **Target**: the area's files.
-- **Measurement**: `cx diff --json --ignore-tests --base <default branch>`;
+- **Measurement**: `cx diff --json --base <default branch>`;
   `totals.delta_bytes` must go *negative*, and further negative each round.
 
 Run the loop from `common.md`, committing each kept reduction with a
