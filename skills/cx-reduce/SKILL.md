@@ -54,6 +54,10 @@ Starting points, not a menu. Add any strategy the diff itself suggests.
 Behavior and public contracts (CLI, JSON, API) stay identical; the tests
 are the receipt.
 
+ΔC is a proxy. A change must read better *and* score lower — never trade
+one for the other. Don't even try reintroducing duplication, inlining a
+sound abstraction, or churning code for a few dozen bytes.
+
 ## Output
 
 `ΔC: <before> → <after>` plus one line per applied change — or
