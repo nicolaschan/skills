@@ -50,4 +50,5 @@ Skills are invoked as `/skills:<skill-name>` once the plugin is installed.
 
 | Skill | Description |
 | ----- | ----------- |
+| [cx-reduce](skills/cx-reduce/SKILL.md) | Reduce the complexity a branch adds, as measured by [cx](https://github.com/nicolaschan/cx). Subagents each try one reduction strategy (use a library, cut comments, merge parallel paths, …); whatever lowers ΔC with tests green is kept. Ends with a smaller diff or an explicit "no change". |
 | [sweep-comments](skills/sweep-comments/SKILL.md) | Audit comments added/changed in the current diff. Each is judged in isolation by an adversarial subagent that deletes restatement, rewrites stale/unclear comments, and surfaces structural problems they mask. Report-only by default; `--fix` applies edits. |
