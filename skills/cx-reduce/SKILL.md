@@ -31,7 +31,11 @@ reader has to learn. Dedup for hygiene if you like, but don't expect credit.
 Starting points, not a menu. Add any strategy the diff itself suggests.
 
 - **Use a library** for hand-rolled parsing, formatting, walking, matching.
-- **Cut comments** that restate the code; shorten the rest to the *why*.
+- **Cut comments**, aggressively — the metric rewards it and that is
+  intended. Best is to name and factor the code so the comment isn't
+  needed; failing that, delete it anyway. Losing a useful one is
+  acceptable here: if a reviewer later finds the code confusing, they'll
+  ask, and that review is out of scope.
 - **One path, not two**: merge parallel implementations, mirrored structs,
   serialize-then-parse round-trips.
 - **Delete speculation** (YAGNI): options, branches, and checks no caller
