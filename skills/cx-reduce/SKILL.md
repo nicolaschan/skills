@@ -54,12 +54,9 @@ Starting points, not a menu. Add any strategy the diff itself suggests.
 Behavior and public contracts (CLI, JSON, API) stay identical; the tests
 are the receipt.
 
-ΔC is a proxy for the goal, not the goal. A change must be one a careful
-reviewer would prefer *and* score lower — never one for the other. So don't
-even try the obvious bad trades: reintroducing duplication, inlining a
-sound abstraction, merging unrelated things because they compress, or
-churning code for a few dozen bytes. Report those as "no change" without
-proposing them.
+ΔC is a proxy. A change must read better *and* score lower — never trade
+one for the other. Don't even try reintroducing duplication, inlining a
+sound abstraction, or churning code for a few dozen bytes.
 
 ## Output
 
