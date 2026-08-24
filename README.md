@@ -50,4 +50,5 @@ Skills are invoked as `/skills:<skill-name>` once the plugin is installed.
 
 | Skill | Description |
 | ----- | ----------- |
+| [cx-triage](skills/cx-triage/SKILL.md) | Triage a branch's changes by information content using [cx](https://github.com/nicolaschan/cx) (`cx diff --json`): dense novel logic → human attention, high-volume low-information additions → consolidation check, the rest → skim. Finds cx on PATH, via `nix run`, or via the Docker image. |
 | [sweep-comments](skills/sweep-comments/SKILL.md) | Audit comments added/changed in the current diff. Each is judged in isolation by an adversarial subagent that deletes restatement, rewrites stale/unclear comments, and surfaces structural problems they mask. Report-only by default; `--fix` applies edits. |
