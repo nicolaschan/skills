@@ -23,6 +23,10 @@ once, so deleting copies barely moves ΔCX; what moves it is removing
 *distinct* machinery — fewer concepts, code paths, and facts a reader has
 to learn. Dedup for hygiene if you like, but don't expect credit.
 
+cx scores **code only** — comments are stripped and prose and test files
+left out before it measures — so cutting comments or docs moves the number
+by nothing. Only removing real machinery does. Aim every strategy there.
+
 ## Strategies — one subagent each, aimed at the target
 
 Starting points, not a menu. Add any strategy the code itself suggests.
@@ -33,11 +37,6 @@ Starting points, not a menu. Add any strategy the code itself suggests.
   same goal. Often the answer is a smaller design, not a tidier version of
   this one.
 - **Use a library** for hand-rolled parsing, formatting, walking, matching.
-- **Cut comments**, aggressively — the metric rewards it and that is
-  intended. Best is to name and factor the code so the comment isn't
-  needed; failing that, delete it anyway. Losing a useful one is
-  acceptable here: if a reviewer later finds the code confusing, they'll
-  ask, and that review is out of scope.
 - **One path, not two**: merge parallel implementations, mirrored structs,
   serialize-then-parse round-trips.
 - **Delete speculation** (YAGNI): options, branches, and checks no caller
