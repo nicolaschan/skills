@@ -34,7 +34,10 @@ Starting points, not a menu. Add any strategy the diff itself suggests.
 - **Cut comments** that restate the code; shorten the rest to the *why*.
 - **One path, not two**: merge parallel implementations, mirrored structs,
   serialize-then-parse round-trips.
-- **Delete speculation**: options, branches, and checks no caller exercises.
+- **Delete speculation** (YAGNI): options, branches, and checks no caller
+  exercises; abstraction for futures that haven't arrived; hand-tuned
+  optimization where the default or convention would do — prefer the
+  default unless the tuned version has demonstrated value.
 - **Fix the invariant** upstream instead of special-casing a sentinel.
 - **Whatever else this diff invites** — a hotspot usually names its own
   fix. Give it a subagent too.
