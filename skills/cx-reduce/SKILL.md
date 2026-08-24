@@ -22,6 +22,11 @@ states: a smaller diff, or the tree untouched plus a clear "no change".
 
 ## Strategies — one subagent each, aimed at the hotspot files
 
+Guiding principle: **reduce intrinsic complexity**. cx's chain rule charges
+a repeated pattern once, so deleting copies barely moves ΔC; what moves it
+is removing *distinct* machinery — fewer concepts, code paths, and facts a
+reader has to learn. Dedup for hygiene if you like, but don't expect credit.
+
 Starting points, not a menu. Add any strategy the diff itself suggests.
 
 - **Use a library** for hand-rolled parsing, formatting, walking, matching.
