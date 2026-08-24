@@ -18,7 +18,7 @@ Everything below is the same for both.
 ## Principle
 
 **Reduce intrinsic complexity.** cx's chain rule charges a repeated pattern
-once, so deleting copies barely moves ΔC; what moves it is removing
+once, so deleting copies barely moves ΔCX; what moves it is removing
 *distinct* machinery — fewer concepts, code paths, and facts a reader has
 to learn. Dedup for hygiene if you like, but don't expect credit.
 
@@ -60,6 +60,6 @@ Starting points, not a menu. Add any strategy the code itself suggests.
 Behavior and public contracts (CLI, JSON, API) stay identical; the tests
 are the receipt.
 
-ΔC is a proxy. A change must read better *and* score lower — never trade
+ΔCX is a proxy. A change must read better *and* score lower — never trade
 one for the other. Don't even try reintroducing duplication, inlining a
 sound abstraction, or churning code for a few dozen bytes.

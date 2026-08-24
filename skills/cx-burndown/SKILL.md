@@ -1,6 +1,6 @@
 ---
 name: cx-burndown
-description: Burn down a codebase's absolute complexity, as measured by cx. Starts from the default branch, finds the most expensive feature area with `cx abs`, explores reductions with subagents, and opens one targeted PR — a single reviewable chunk with a large negative ΔC — or reports that nothing paid off. Use when asked to "burn down complexity", "find something to simplify on master", "reduce C(tree)", or "open a simplification PR".
+description: Burn down a codebase's absolute complexity, as measured by cx. Starts from the default branch, finds the most expensive feature area with `cx abs`, explores reductions with subagents, and opens one targeted PR — a single reviewable chunk with a large negative ΔCX — or reports that nothing paid off. Use when asked to "burn down complexity", "find something to simplify on master", "reduce C(tree)", or "open a simplification PR".
 argument-hint: "[--area <path>]"
 ---
 
@@ -38,7 +38,7 @@ unrelated files is a different PR.
 
 ## Deliver
 
-If ΔC ended negative with tests green, open a PR named for the area. Its
+If ΔCX ended negative with tests green, open a PR named for the area. Its
 body states the "why" answer, what was removed, and the numbers:
-`C(tree)` before → after and the branch's ΔC. Otherwise open nothing and
+`C(tree)` before → after and the branch's ΔCX. Otherwise open nothing and
 report `<area>: nothing paid off` with the strategies that were tried.
